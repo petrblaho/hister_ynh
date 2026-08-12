@@ -2,6 +2,7 @@ app:
   directory: '__INSTALL_DIR__'
   title: 'Hister'
   subtitle: 'Your own search engine'
+  access_token: '__ACCESS_TOKEN__'
   search_url: 'https://google.com/search?q={query}'
   public: false
   log_level: 'info'

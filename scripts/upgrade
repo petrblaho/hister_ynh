@@ -27,7 +27,15 @@ chmod +x $install_dir/hister
 #=================================================
 ynh_script_progression "Updating $app's configuration files..."
 
+access_token=$(ynh_app_setting_get --app=$app --key=access_token)
+if [ -z "$access_token" ]; then
+    access_token=$(openssl rand -hex 16)
+    ynh_print_info "Generated API Access Token: $access_token"
+    ynh_app_setting_set --app=$app --key=access_token --value="$access_token"
+fi
+
 ynh_config_add --template="config.yml" --destination="$install_dir/config.yml"
+sed -i "s@__ACCESS_TOKEN__@$access_token@g" "$install_dir/config.yml"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATION

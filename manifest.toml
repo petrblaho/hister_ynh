@@ -35,7 +35,21 @@ ram.runtime = "50M"
     [install.domain]
     type = "domain"
 
+    [install.access_token]
+    type = "string"
+    ask.en = "API Access Token (leave empty to generate a secure random one)"
+    ask.fr = "Jeton d'accès API (laisser vide pour en générer un aléatoirement)"
+    optional = true
+
     [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.init_api_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.init_mcp_permission]
     type = "group"
     default = "visitors"
 
@@ -61,5 +75,7 @@ ram.runtime = "50M"
 
     [resources.permissions]
     main.url = "/"
+    api.url = "/api"
+    mcp.url = "/mcp"
 
     [resources.ports]
