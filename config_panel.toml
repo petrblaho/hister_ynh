@@ -1,0 +1,11 @@
+version = "1.0"
+
+[main]
+
+[main.main]
+
+[main.main.access_token]
+type = "string"
+ask.en = "API Access Token"
+ask.fr = "Jeton d'accès API"
+help.en = "The token used to access the Hister API."
